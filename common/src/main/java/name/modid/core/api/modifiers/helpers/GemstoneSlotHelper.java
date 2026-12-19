@@ -262,7 +262,7 @@ public class GemstoneSlotHelper {
   // Removing a Obsidian Shard must not leave the item with more damage than its
   // new maximum, otherwise it breaks on the next use
   private static void clampDamageToMaxDurability(ItemStack itemStack) {
-    if (!itemStack.isDamageable()) {
+    if (!itemStack.isDamageable() || itemStack.getOrDefault(DataComponentTypes.DAMAGE, 0) <= 0) {
       return;
     }
 
